@@ -1,0 +1,8 @@
+{
+  "name": "AI Health assistant",
+  "description": "An all-in-one AI health assistant for posture monitoring, workout coaching, and diet management using Gemini.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
