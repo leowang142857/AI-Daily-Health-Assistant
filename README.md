@@ -1,20 +1,19 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# ZenHealth · AI Health Assistant
 
-# Run and deploy your AI Studio app
+姿态监测、训练教练与饮食热量估算一体的健康助手。
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/1OXH12FqTb6R5LaFREvZQXnm01_VYB5gc
+- **姿态监测**：MediaPipe Pose 全身关键点实时追踪，EMA 平滑 + 颈/肩/脊/髋角度评分
+- **训练教练**：根据目标生成三日计划，并支持动作照片点评
+- **饮食管理**：拍照估算热量，本地营养库 + Open Food Facts / 联网检索扩充数据库
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local)
 3. Run the app:
    `npm run dev`

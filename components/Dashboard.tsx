@@ -1,6 +1,6 @@
 import React from 'react';
 import { ViewState } from '../types';
-import { ArrowRight, Activity, TrendingUp, Calendar } from 'lucide-react';
+import { ArrowUpRight, Armchair, Dumbbell, Utensils } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface DashboardProps {
@@ -8,110 +8,153 @@ interface DashboardProps {
 }
 
 const data = [
-  { name: 'Mon', score: 65 },
-  { name: 'Tue', score: 59 },
-  { name: 'Wed', score: 80 },
-  { name: 'Thu', score: 81 },
-  { name: 'Fri', score: 86 },
-  { name: 'Sat', score: 90 },
-  { name: 'Sun', score: 94 },
+  { name: '一', score: 65 },
+  { name: '二', score: 59 },
+  { name: '三', score: 80 },
+  { name: '四', score: 81 },
+  { name: '五', score: 86 },
+  { name: '六', score: 90 },
+  { name: '日', score: 94 },
 ];
 
 const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   return (
-    <div className="space-y-8">
-      {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl">
-        <div className="relative z-10 max-w-lg">
-          <h2 className="text-3xl font-bold mb-2">Good Morning, Alex!</h2>
-          <p className="text-slate-300 mb-6 leading-relaxed">
-            Your posture score improved by <span className="text-teal-400 font-bold">+12%</span> this week. 
-            You have a leg workout scheduled for today. Ready to start?
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <button 
-              onClick={() => onNavigate(ViewState.WORKOUT)}
-              className="bg-teal-500 hover:bg-teal-400 text-white px-6 py-2.5 rounded-xl font-semibold transition-all shadow-lg shadow-teal-500/30"
-            >
-              Start Workout
-            </button>
-            <button 
-              onClick={() => onNavigate(ViewState.POSTURE)}
-              className="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-6 py-2.5 rounded-xl font-semibold transition-all border border-white/10"
-            >
-              Check Posture
-            </button>
+    <div className="space-y-10">
+      <section className="relative overflow-hidden border border-[var(--line)] bg-ink text-paper animate-rise">
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 80% 20%, rgba(194,65,12,0.35), transparent 35%), radial-gradient(circle at 20% 80%, rgba(47,93,80,0.45), transparent 40%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.12]"
+          style={{
+            backgroundImage:
+              'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=%27%23ffffff%27 fill-opacity=\'0.35\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
+          }}
+        />
+
+        <div className="relative grid gap-8 px-6 py-8 md:grid-cols-[1.3fr_0.7fr] md:px-10 md:py-12">
+          <div>
+            <p className="font-display text-5xl font-extrabold tracking-tight md:text-6xl">ZenHealth</p>
+            <h2 className="mt-4 max-w-xl text-xl font-medium leading-relaxed text-white/80 md:text-2xl">
+              把姿态校准、动作训练与热量估算收进同一个工作室。
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/55">
+              本周姿态评分提升 12%。今天建议先做一次实时姿态扫描，再开始下肢训练。
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button
+                onClick={() => onNavigate(ViewState.WORKOUT)}
+                className="bg-ember px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
+              >
+                开始训练
+              </button>
+              <button
+                onClick={() => onNavigate(ViewState.POSTURE)}
+                className="border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                检测姿态
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-end border-t border-white/10 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">本周焦点</p>
+            <p className="mt-3 font-display text-3xl font-bold">姿态 86</p>
+            <p className="mt-2 text-sm text-white/60">骨骼追踪 + 关节角度实时评分</p>
+            <div className="mt-6 h-1.5 w-full bg-white/10">
+              <div className="h-full w-[86%] bg-gradient-to-r from-moss to-ember transition-all duration-1000" />
+            </div>
           </div>
         </div>
-        
-        {/* Decorative Background */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-teal-500/20 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3"></div>
-      </div>
+      </section>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {[
-          { label: 'Posture Score', val: '86/100', trend: '+4%', icon: Activity, color: 'text-teal-600', bg: 'bg-teal-50' },
-          { label: 'Workout Time', val: '45m', trend: '-10%', icon: TrendingUp, color: 'text-indigo-600', bg: 'bg-indigo-50' },
-          { label: 'Calories', val: '1,240', trend: 'On Track', icon: Activity, color: 'text-orange-600', bg: 'bg-orange-50' },
-          { label: 'Streak', val: '12 Days', trend: 'Best!', icon: Calendar, color: 'text-pink-600', bg: 'bg-pink-50' },
-        ].map((stat, i) => {
-           const Icon = stat.icon;
-           return (
-             <div key={i} className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex justify-between items-start mb-4">
-                   <div className={`p-2.5 rounded-xl ${stat.bg} ${stat.color}`}>
-                      <Icon className="w-5 h-5" />
-                   </div>
-                   <span className={`text-xs font-bold px-2 py-1 rounded-full ${stat.trend.includes('+') || stat.trend === 'On Track' || stat.trend === 'Best!' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                      {stat.trend}
-                   </span>
+          {
+            label: '姿态监测',
+            desc: '全身体态关键点 + 平滑滤波',
+            action: ViewState.POSTURE,
+            icon: Armchair,
+          },
+          {
+            label: '训练教练',
+            desc: '按目标生成三日计划',
+            action: ViewState.WORKOUT,
+            icon: Dumbbell,
+          },
+          {
+            label: '饮食热量',
+            desc: '拍照估算并联网扩充营养库',
+            action: ViewState.DIET,
+            icon: Utensils,
+          },
+        ].map((item, i) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.label}
+              onClick={() => onNavigate(item.action)}
+              style={{ animationDelay: `${120 + i * 80}ms` }}
+              className="group border border-[var(--line)] bg-paper/80 p-5 text-left transition hover:border-moss/40 hover:bg-mist animate-rise"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex h-10 w-10 items-center justify-center bg-moss-soft text-moss">
+                  <Icon className="h-5 w-5" />
                 </div>
-                <p className="text-slate-500 text-xs font-medium uppercase tracking-wider">{stat.label}</p>
-                <p className="text-2xl font-bold text-slate-800 mt-1">{stat.val}</p>
-             </div>
-           );
+                <ArrowUpRight className="h-4 w-4 text-[var(--muted)] transition group-hover:text-moss" />
+              </div>
+              <p className="mt-5 font-display text-xl font-bold text-ink">{item.label}</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">{item.desc}</p>
+            </button>
+          );
         })}
-      </div>
+      </section>
 
-      {/* Chart Section */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-slate-800">Health Consistency</h3>
-          <select className="bg-slate-50 border-none text-sm text-slate-600 rounded-lg p-2 outline-none">
-            <option>Last 7 Days</option>
-            <option>Last 30 Days</option>
-          </select>
+      <section className="border border-[var(--line)] bg-paper/80 p-5 md:p-6 animate-rise" style={{ animationDelay: '280ms' }}>
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <div>
+            <h3 className="font-display text-2xl font-bold text-ink">健康一致性</h3>
+            <p className="mt-1 text-sm text-[var(--muted)]">过去 7 天综合评分走势</p>
+          </div>
+          <span className="text-xs font-medium text-moss">近 7 日</span>
         </div>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#0d9488" stopOpacity={0.2}/>
-                  <stop offset="95%" stopColor="#0d9488" stopOpacity={0}/>
+                  <stop offset="5%" stopColor="#2f5d50" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#2f5d50" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} dy={10} />
-              <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
-              <Tooltip 
-                contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                cursor={{ stroke: '#cbd5e1', strokeWidth: 1, strokeDasharray: '4 4' }}
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d5dbd6" />
+              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#5c6560', fontSize: 12 }} dy={10} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fill: '#5c6560', fontSize: 12 }} />
+              <Tooltip
+                contentStyle={{
+                  borderRadius: 0,
+                  border: '1px solid #d5dbd6',
+                  background: '#fafbfa',
+                  boxShadow: 'none',
+                }}
+                cursor={{ stroke: '#9aa59e', strokeWidth: 1, strokeDasharray: '4 4' }}
               />
-              <Area 
-                type="monotone" 
-                dataKey="score" 
-                stroke="#0d9488" 
-                strokeWidth={3}
-                fillOpacity={1} 
-                fill="url(#colorScore)" 
+              <Area
+                type="monotone"
+                dataKey="score"
+                stroke="#2f5d50"
+                strokeWidth={2.5}
+                fillOpacity={1}
+                fill="url(#colorScore)"
               />
             </AreaChart>
           </ResponsiveContainer>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

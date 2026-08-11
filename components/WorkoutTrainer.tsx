@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Dumbbell, Upload, Check, ChevronRight, Video, Sparkles, ThumbsUp, ThumbsDown } from 'lucide-react';
+import { Dumbbell, Upload, Video, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { generateWorkoutPlan, analyzeWorkoutForm, fileToGenerativePart } from '../services/geminiService';
 import { WorkoutPlan } from '../types';
 
@@ -8,12 +8,11 @@ const WorkoutTrainer: React.FC = () => {
   const [goal, setGoal] = useState('');
   const [plan, setPlan] = useState<WorkoutPlan[] | null>(null);
   const [loading, setLoading] = useState(false);
-  
-  // Form Check State
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [formFeedback, setFormFeedback] = useState<string>('');
-  const [exerciseType, setExerciseType] = useState('Squat');
+  const [exerciseType, setExerciseType] = useState('深蹲');
 
   const handleGeneratePlan = async () => {
     if (!goal) return;
@@ -22,8 +21,8 @@ const WorkoutTrainer: React.FC = () => {
       const jsonStr = await generateWorkoutPlan(goal);
       const parsed = JSON.parse(jsonStr.replace(/```json/g, '').replace(/```/g, ''));
       setPlan(parsed);
-    } catch (e) {
-      alert("Failed to generate plan. Please try again.");
+    } catch {
+      alert('计划生成失败，请重试。');
     } finally {
       setLoading(false);
     }
@@ -45,8 +44,8 @@ const WorkoutTrainer: React.FC = () => {
       const base64 = selectedImage.split(',')[1];
       const result = await analyzeWorkoutForm(base64, exerciseType);
       setFormFeedback(result);
-    } catch (e) {
-      alert("Analysis failed.");
+    } catch {
+      alert('动作分析失败。');
     } finally {
       setLoading(false);
     }
@@ -54,76 +53,75 @@ const WorkoutTrainer: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {/* Mode Switcher */}
-      <div className="flex space-x-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200 w-fit">
-        <button
-          onClick={() => setMode('PLAN')}
-          className={`px-5 py-2.5 text-sm font-medium rounded-lg transition-all ${mode === 'PLAN' ? 'bg-teal-50 text-teal-700 shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
-        >
-          Plan Generator
-        </button>
-        <button
-          onClick={() => setMode('FORM')}
-          className={`px-5 py-2.5 text-sm font-medium rounded-lg transition-all ${mode === 'FORM' ? 'bg-teal-50 text-teal-700 shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
-        >
-          Form Analysis
-        </button>
+      <div className="inline-flex border border-[var(--line)] bg-paper/80 p-1 animate-rise">
+        {[
+          { id: 'PLAN' as const, label: '训练计划' },
+          { id: 'FORM' as const, label: '动作分析' },
+        ].map((item) => (
+          <button
+            key={item.id}
+            onClick={() => setMode(item.id)}
+            className={`px-5 py-2.5 text-sm font-semibold transition ${
+              mode === item.id ? 'bg-moss text-paper' : 'text-[var(--muted)] hover:text-ink'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
 
       {mode === 'PLAN' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-4 space-y-6">
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-              <h3 className="text-lg font-bold text-slate-800 mb-4">Define Your Goal</h3>
-              <div className="space-y-4">
-                <textarea
-                  value={goal}
-                  onChange={(e) => setGoal(e.target.value)}
-                  placeholder="e.g., I have 30 mins a day, want to build glutes, and have a pair of dumbbells. I also have mild knee pain."
-                  className="w-full h-32 p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-teal-500 focus:border-transparent resize-none text-slate-700 placeholder:text-slate-400 text-sm"
-                />
-                <button
-                  onClick={handleGeneratePlan}
-                  disabled={loading || !goal}
-                  className="w-full bg-teal-600 hover:bg-teal-700 disabled:bg-slate-300 text-white py-3 rounded-xl font-semibold transition-all flex justify-center items-center shadow-lg shadow-teal-500/20"
-                >
-                  {loading ? <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div> : 'Generate Plan with AI'}
-                </button>
-              </div>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-4">
+            <div className="border border-[var(--line)] bg-paper/85 p-5 animate-rise">
+              <h3 className="font-display text-xl font-bold text-ink">描述你的目标</h3>
+              <p className="mt-1 text-sm text-[var(--muted)]">越具体越好：时长、器械、伤病、偏好肌群</p>
+              <textarea
+                value={goal}
+                onChange={(e) => setGoal(e.target.value)}
+                placeholder="例如：每天 30 分钟，想练臀腿，只有一对哑铃，膝盖轻微不适。"
+                className="mt-4 h-36 w-full resize-none border border-[var(--line)] bg-mist/40 p-4 text-sm text-ink outline-none transition focus:border-moss"
+              />
+              <button
+                onClick={handleGeneratePlan}
+                disabled={loading || !goal}
+                className="mt-4 flex w-full items-center justify-center bg-moss py-3 text-sm font-semibold text-paper transition hover:bg-moss-deep disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {loading ? <div className="h-5 w-5 animate-spin border-2 border-white/20 border-t-white" /> : '生成三日计划'}
+              </button>
             </div>
-            
-            <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-6 rounded-2xl text-white shadow-lg">
-              <Sparkles className="w-8 h-8 mb-4 opacity-80" />
-              <h4 className="font-bold text-lg mb-2">Pro Tip</h4>
-              <p className="text-indigo-100 text-sm leading-relaxed">
-                Be specific about your equipment and injuries. Gemini will tailor the sets, reps, and modifications specifically for you.
+
+            <div className="border border-[var(--line)] bg-mist/70 p-5 animate-rise" style={{ animationDelay: '80ms' }}>
+              <p className="font-display text-lg font-bold text-ink">教练提示</p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                写明可用器械和伤病史，计划会自动调整组数、次数与替代动作，避免无效训练。
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-8">
             {plan ? (
-              <div className="grid gap-6">
+              <div className="grid gap-4">
                 {plan.map((day, idx) => (
-                  <div key={idx} className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-                      <h4 className="font-bold text-slate-800">{day.day}</h4>
-                      <span className="text-xs font-semibold px-2.5 py-1 bg-teal-100 text-teal-700 rounded-full">{day.focus}</span>
+                  <div
+                    key={idx}
+                    className="overflow-hidden border border-[var(--line)] bg-paper/85 animate-rise"
+                    style={{ animationDelay: `${idx * 70}ms` }}
+                  >
+                    <div className="flex items-center justify-between border-b border-[var(--line)] bg-mist/50 px-5 py-3">
+                      <h4 className="font-display text-lg font-bold text-ink">{day.day}</h4>
+                      <span className="bg-moss-soft px-2.5 py-1 text-xs font-semibold text-moss">{day.focus}</span>
                     </div>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-[var(--line)]">
                       {day.exercises.map((ex, i) => (
-                        <div key={i} className="p-4 hover:bg-slate-50 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div key={i} className="flex flex-col justify-between gap-3 px-5 py-4 md:flex-row md:items-center">
                           <div>
-                            <p className="font-semibold text-slate-900">{ex.name}</p>
-                            <p className="text-xs text-slate-500 mt-1">{ex.note}</p>
+                            <p className="font-semibold text-ink">{ex.name}</p>
+                            <p className="mt-1 text-xs text-[var(--muted)]">{ex.note}</p>
                           </div>
-                          <div className="flex items-center gap-3 shrink-0">
-                            <div className="px-3 py-1 bg-slate-100 rounded text-xs font-medium text-slate-600">
-                              {ex.sets} Sets
-                            </div>
-                            <div className="px-3 py-1 bg-slate-100 rounded text-xs font-medium text-slate-600">
-                              {ex.reps} Reps
-                            </div>
+                          <div className="flex shrink-0 gap-2">
+                            <span className="bg-mist px-3 py-1 text-xs font-medium text-[var(--muted)]">{ex.sets} 组</span>
+                            <span className="bg-mist px-3 py-1 text-xs font-medium text-[var(--muted)]">{ex.reps} 次</span>
                           </div>
                         </div>
                       ))}
@@ -132,9 +130,9 @@ const WorkoutTrainer: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="h-full min-h-[400px] flex flex-col items-center justify-center text-slate-400 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
-                <Dumbbell className="w-16 h-16 text-slate-200 mb-4" />
-                <p>Your personalized workout plan will appear here</p>
+              <div className="flex min-h-[400px] flex-col items-center justify-center border border-dashed border-[var(--line)] bg-mist/40 text-[var(--muted)] animate-rise">
+                <Dumbbell className="mb-4 h-12 w-12 opacity-30" />
+                <p className="text-sm">个性化训练计划会显示在这里</p>
               </div>
             )}
           </div>
@@ -142,83 +140,81 @@ const WorkoutTrainer: React.FC = () => {
       )}
 
       {mode === 'FORM' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="space-y-6">
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-              <h3 className="text-lg font-bold text-slate-800 mb-4">Analyze Your Form</h3>
-              
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Exercise Type</label>
-                  <select 
-                    value={exerciseType} 
-                    onChange={(e) => setExerciseType(e.target.value)}
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 outline-none focus:border-teal-500"
-                  >
-                    <option value="Squat">Squat</option>
-                    <option value="Deadlift">Deadlift</option>
-                    <option value="Push Up">Push Up</option>
-                    <option value="Plank">Plank</option>
-                    <option value="Yoga Warrior II">Yoga Warrior II</option>
-                  </select>
-                </div>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="border border-[var(--line)] bg-paper/85 p-5 animate-rise">
+            <h3 className="font-display text-xl font-bold text-ink">上传动作照片</h3>
+            <p className="mt-1 text-sm text-[var(--muted)]">尽量全身入镜，侧面或 45° 角度更利于判断关节轨迹</p>
 
-                <div 
-                  onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-slate-300 rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 transition-colors group"
+            <div className="mt-4 space-y-4">
+              <div>
+                <label className="mb-2 block text-sm font-medium text-ink">动作类型</label>
+                <select
+                  value={exerciseType}
+                  onChange={(e) => setExerciseType(e.target.value)}
+                  className="w-full border border-[var(--line)] bg-mist/40 p-2.5 text-sm outline-none focus:border-moss"
                 >
-                  {selectedImage ? (
-                    <img src={selectedImage} alt="Preview" className="max-h-64 rounded-lg shadow-sm" />
-                  ) : (
-                    <>
-                      <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mb-3 group-hover:bg-white group-hover:shadow-sm transition-all">
-                        <Upload className="w-6 h-6 text-slate-400" />
-                      </div>
-                      <p className="text-sm font-medium text-slate-600">Click to upload photo or frame</p>
-                      <p className="text-xs text-slate-400 mt-1">Supports JPG, PNG</p>
-                    </>
-                  )}
-                  <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleImageUpload} />
-                </div>
-
-                <button
-                  onClick={handleAnalyzeForm}
-                  disabled={loading || !selectedImage}
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white py-3 rounded-xl font-semibold transition-all flex justify-center items-center"
-                >
-                  {loading ? <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div> : 'Analyze Form'}
-                </button>
+                  <option value="深蹲">深蹲</option>
+                  <option value="硬拉">硬拉</option>
+                  <option value="俯卧撑">俯卧撑</option>
+                  <option value="平板支撑">平板支撑</option>
+                  <option value="战士二式">战士二式</option>
+                </select>
               </div>
+
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="flex cursor-pointer flex-col items-center justify-center border border-dashed border-[var(--line)] p-8 transition hover:bg-mist/50"
+              >
+                {selectedImage ? (
+                  <img src={selectedImage} alt="Preview" className="max-h-64 object-contain" />
+                ) : (
+                  <>
+                    <div className="mb-3 flex h-11 w-11 items-center justify-center bg-mist text-[var(--muted)]">
+                      <Upload className="h-5 w-5" />
+                    </div>
+                    <p className="text-sm font-medium text-ink">点击上传动作帧</p>
+                    <p className="mt-1 text-xs text-[var(--muted)]">支持 JPG / PNG</p>
+                  </>
+                )}
+                <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleImageUpload} />
+              </div>
+
+              <button
+                onClick={handleAnalyzeForm}
+                disabled={loading || !selectedImage}
+                className="flex w-full items-center justify-center bg-ink py-3 text-sm font-semibold text-paper transition hover:bg-moss-deep disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {loading ? <div className="h-5 w-5 animate-spin border-2 border-white/20 border-t-white" /> : '分析动作质量'}
+              </button>
             </div>
           </div>
 
-          <div className="bg-slate-900 rounded-2xl p-6 text-white shadow-xl flex flex-col">
-            <h3 className="text-lg font-bold mb-6 flex items-center">
-              <Video className="w-5 h-5 mr-2 text-indigo-400" />
-              AI Coach Feedback
+          <div className="flex flex-col border border-[var(--line)] bg-ink p-5 text-paper animate-rise" style={{ animationDelay: '90ms' }}>
+            <h3 className="mb-5 flex items-center font-display text-xl font-bold">
+              <Video className="mr-2 h-5 w-5 text-ember" />
+              教练反馈
             </h3>
-            
+
             <div className="flex-1 overflow-y-auto">
               {formFeedback ? (
-                <div className="prose prose-invert max-w-none">
-                  <div className="whitespace-pre-wrap text-slate-300 text-sm leading-relaxed">
-                    {formFeedback}
-                  </div>
-                  
-                  <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
-                     <p className="text-xs text-slate-500">Was this helpful?</p>
-                     <div className="flex space-x-2">
-                        <button className="p-2 hover:bg-white/10 rounded-full transition-colors"><ThumbsUp className="w-4 h-4 text-green-400" /></button>
-                        <button className="p-2 hover:bg-white/10 rounded-full transition-colors"><ThumbsDown className="w-4 h-4 text-red-400" /></button>
-                     </div>
+                <div>
+                  <div className="whitespace-pre-wrap text-sm leading-relaxed text-white/75">{formFeedback}</div>
+                  <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+                    <p className="text-xs text-white/40">这条反馈有帮助吗？</p>
+                    <div className="flex gap-2">
+                      <button className="p-2 transition hover:bg-white/10">
+                        <ThumbsUp className="h-4 w-4 text-emerald-300" />
+                      </button>
+                      <button className="p-2 transition hover:bg-white/10">
+                        <ThumbsDown className="h-4 w-4 text-red-300" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ) : (
-                <div className="h-full flex flex-col items-center justify-center text-slate-600">
-                  <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
-                    <Video className="w-8 h-8 opacity-20" />
-                  </div>
-                  <p>Upload a photo to receive professional form critique.</p>
+                <div className="flex h-full min-h-[280px] flex-col items-center justify-center text-white/40">
+                  <Video className="mb-3 h-8 w-8 opacity-30" />
+                  <p className="text-sm">上传照片后会给出评分与改进要点</p>
                 </div>
               )}
             </div>

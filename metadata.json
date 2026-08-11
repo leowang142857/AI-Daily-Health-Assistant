@@ -1,6 +1,6 @@
 {
-  "name": "AI Health assistant",
-  "description": "An all-in-one AI health assistant for posture monitoring, workout coaching, and diet management using Gemini.",
+  "name": "ZenHealth Assistant",
+  "description": "姿态监测、训练教练与饮食热量估算一体的健康助手，支持实时骨骼追踪与联网营养库扩充。",
   "requestFramePermissions": [
     "camera",
     "microphone"

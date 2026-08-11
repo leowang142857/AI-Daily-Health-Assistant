@@ -1,24 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZenHealth AI</title>
+    <title>ZenHealth · 健康助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['Syne', 'sans-serif'],
+              sans: ['Figtree', 'sans-serif'],
+            },
+            colors: {
+              ink: '#141816',
+              moss: {
+                DEFAULT: '#2f5d50',
+                soft: '#dce8e3',
+                deep: '#1e3d34',
+              },
+              ember: {
+                DEFAULT: '#c2410c',
+                soft: '#ffedd5',
+              },
+              mist: {
+                DEFAULT: '#eef1ee',
+                deep: '#e2e7e3',
+              },
+              paper: '#fafbfa',
+            },
+            boxShadow: {
+              soft: '0 1px 0 rgba(20,24,22,0.04), 0 12px 32px -16px rgba(20,24,22,0.18)',
+            },
+            keyframes: {
+              rise: {
+                '0%': { opacity: '0', transform: 'translateY(12px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              pulseSoft: {
+                '0%, 100%': { opacity: '0.45' },
+                '50%': { opacity: '0.85' },
+              },
+              drawLine: {
+                '0%': { strokeDashoffset: '120' },
+                '100%': { strokeDashoffset: '0' },
+              },
+            },
+            animation: {
+              rise: 'rise 0.55s ease-out both',
+              'pulse-soft': 'pulseSoft 2.4s ease-in-out infinite',
+              draw: 'drawLine 1.2s ease-out both',
+            },
+          },
+        },
+      };
+    </script>
     <style>
-      /* Custom scrollbar for webkit */
+      :root {
+        --ink: #141816;
+        --muted: #5c6560;
+        --line: #d5dbd6;
+        --paper: #fafbfa;
+        --mist: #eef1ee;
+        --moss: #2f5d50;
+        --ember: #c2410c;
+      }
+
+      html, body, #root {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(1200px 600px at 10% -10%, rgba(47, 93, 80, 0.12), transparent 55%),
+          radial-gradient(900px 500px at 100% 0%, rgba(194, 65, 12, 0.08), transparent 50%),
+          linear-gradient(180deg, #f4f7f5 0%, #eef1ee 48%, #f7f8f6 100%);
+        font-family: Figtree, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.35;
+        background-image:
+          linear-gradient(rgba(20, 24, 22, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(20, 24, 22, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+      }
+
+      ::selection {
+        background: rgba(47, 93, 80, 0.18);
+        color: #141816;
+      }
+
       ::-webkit-scrollbar {
-        width: 6px;
+        width: 8px;
       }
       ::-webkit-scrollbar-track {
         background: transparent;
       }
       ::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
-        border-radius: 3px;
+        background: #c5cdc7;
+        border-radius: 999px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8;
+        background: #9aa59e;
+      }
+
+      .font-display {
+        font-family: Syne, sans-serif;
+      }
+
+      .pose-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        transform: scaleX(-1);
       }
     </style>
   <script type="importmap">
@@ -29,12 +138,14 @@
     "react/": "https://esm.sh/react@^19.2.3/",
     "react": "https://esm.sh/react@^19.2.3",
     "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@mediapipe/tasks-vision": "https://esm.sh/@mediapipe/tasks-vision@^0.10.21"
   }
 }
 </script>
 </head>
-  <body class="bg-slate-50 text-slate-900 font-sans antialiased h-screen overflow-hidden selection:bg-teal-100 selection:text-teal-900">
+  <body class="text-ink antialiased h-screen overflow-hidden">
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>
